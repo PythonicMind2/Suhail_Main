@@ -1,0 +1,103 @@
+/* Privacy and Terms: the landing page's Teal Ocean palette and type, on a plain reading column.
+   (Both pages already linked this file; it was missing from the capture.) */
+
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-Regular.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Monument Extended"; src: url("fonts/MonumentExtended-Ultrabold.otf") format("opentype"); font-weight: 800; font-display: swap; }
+
+:root {
+  --ink: #031417;
+  --deep: #062c30;
+  --mint: #d9faf6;
+  --teal: #0fa3a8;
+  --accent: #2ed4c7;
+  --sans: "Satoshi", "Helvetica Neue", Arial, sans-serif;
+  --wide: "Monument Extended", "Arial Black", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(60% 40% at 50% 0%, rgba(15,163,168,.12), transparent 70%),
+    var(--ink);
+  min-height: 100vh;
+  font-family: var(--sans); font-weight: 400; font-size: 17px; line-height: 1.65;
+  color: rgba(217,250,246,.78); -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+
+.skip-link {
+  position: fixed; z-index: 100; left: 12px; top: 12px; padding: 12px 18px; border-radius: 12px;
+  background: var(--mint); color: var(--ink); font-size: 15px; text-decoration: none;
+  transform: translateY(-160%); transition: transform .2s ease;
+}
+.skip-link:focus { transform: none; outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Bar ---------- */
+.lg-bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 16px clamp(16px, 5vw, 56px);
+  background: rgba(3,20,23,.72); border-bottom: 1px solid rgba(130,236,228,.12);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.lg-logo {
+  display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
+  font-family: var(--wide); font-weight: 800; font-size: 17px; letter-spacing: .06em; color: var(--mint);
+}
+.lg-logo img { width: auto; height: 32px; display: block; }
+.lg-back {
+  font-size: 15px; letter-spacing: -.01em; color: rgba(217,250,246,.7); text-decoration: none;
+  padding-bottom: 2px; border-bottom: 1px solid rgba(130,236,228,.3);
+  transition: color .25s ease, border-color .25s ease;
+}
+.lg-back:hover, .lg-back:focus-visible { color: var(--accent); border-color: var(--accent); }
+
+/* ---------- Document ---------- */
+.lg-main { max-width: 760px; margin: 0 auto; padding: clamp(48px, 9vh, 88px) clamp(16px, 5vw, 32px) 72px; }
+.lg-main h1 {
+  font-family: var(--wide); font-weight: 800; text-transform: uppercase;
+  font-size: clamp(32px, 6vw, 52px); line-height: 1.05; letter-spacing: -.01em; color: var(--mint);
+}
+.lg-meta {
+  margin-top: 14px; padding-bottom: 28px; margin-bottom: 36px;
+  border-bottom: 1px solid rgba(130,236,228,.14);
+  font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: rgba(217,250,246,.5);
+}
+.lg-main h2 {
+  margin: 44px 0 14px;
+  font-weight: 400; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.2; letter-spacing: -.025em; color: var(--mint);
+}
+.lg-main h2::before {
+  content: ""; display: block; width: 34px; height: 2px; margin-bottom: 16px;
+  background: linear-gradient(90deg, var(--accent), rgba(46,212,199,0));
+}
+.lg-main p + p { margin-top: 16px; }
+.lg-main ul, .lg-main ol { margin: 16px 0 0 0; padding-left: 22px; }
+.lg-main li { margin-top: 10px; }
+.lg-main li::marker { color: var(--teal); }
+.lg-main strong { font-weight: 400; color: var(--mint); }
+.lg-main a {
+  color: var(--accent); text-decoration: none;
+  border-bottom: 1px solid rgba(46,212,199,.4);
+  transition: border-color .25s ease;
+}
+.lg-main a:hover, .lg-main a:focus-visible { border-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Footer ---------- */
+.lg-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+  max-width: 760px; margin: 0 auto; padding: 24px clamp(16px, 5vw, 32px) 56px;
+  border-top: 1px solid rgba(130,236,228,.12);
+  font-size: 14px; color: rgba(217,250,246,.5);
+}
+.lg-foot nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.lg-foot a { text-decoration: none; transition: color .25s ease; }
+.lg-foot a:hover, .lg-foot a:focus-visible { color: var(--accent); }
+.lg-foot a[aria-current] { color: var(--mint); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .lg-back, .lg-main a, .lg-foot a { transition: none; }
+}
